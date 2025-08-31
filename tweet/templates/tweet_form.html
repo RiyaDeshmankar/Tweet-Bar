@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Django tweet
+{% endblock %}
+
+{% block container %}
+
+<h1 class="text-center" >Welcome Hello!</h1>
+
+<form method="POST" enctype="multipart/form-data">
+ <!-- enctype="multipart/form-data": used when our tweet has photo field -->
+   {% csrf_token %} <!--protect form from malicious submissions -->
+  {{ form.as_p }}  <!--displays all field quickly(text,photo) -->
+  <button type="submit">Tweet</button>
+  <a href="{% url 'tweet_list' %}">Back to Tweet List</a> <!--we can go back to the tweet list page -->
+</form>
+
+{% endblock  %}
